@@ -1,0 +1,47 @@
+{
+  "story": "Home page → sample-only demo modal, dashboard selection, bilingual content, chat tabs, FAQ and mobile menu. No backend or real identity data.",
+  "checks": [
+    {
+      "width": 1440,
+      "status": "passed",
+      "checks": [
+        "HTTP 200",
+        "5 document cards",
+        "6 FAQ items",
+        "dashboard selection",
+        "all chat tabs",
+        "FAQ accordion",
+        "demo modal 2-step flow",
+        "Escape dismissal",
+        "Bangla / EN toggle",
+        "no horizontal overflow"
+      ],
+      "dimensions": {
+        "viewport": 1440,
+        "content": 1440
+      }
+    },
+    {
+      "width": 390,
+      "status": "passed",
+      "checks": [
+        "HTTP 200",
+        "5 document cards",
+        "6 FAQ items",
+        "dashboard selection",
+        "all chat tabs",
+        "FAQ accordion",
+        "demo modal 2-step flow",
+        "Escape dismissal",
+        "Bangla / EN toggle",
+        "no horizontal overflow",
+        "mobile navigation"
+      ],
+      "dimensions": {
+        "viewport": 390,
+        "content": 390
+      }
+    }
+  ],
+  "errors": []
+}

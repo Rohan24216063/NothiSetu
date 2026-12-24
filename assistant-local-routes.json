@@ -1,0 +1,10 @@
+[
+  {
+    "path": "/dashboard",
+    "status": 200
+  },
+  {
+    "path": "/dashboard/assistant",
+    "status": 200
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "story": "Demo login → four-section citizen workspace → fictional document upload/comparison and consent-gated family tree → localStorage persistence, with scripted Ask/Agent assistance.",
+  "build": "npm run build passed; TypeScript and all seven routes compiled.",
+  "deployment": "NOT DEPLOYED — parent will deploy.",
+  "preview": "http://localhost:3150",
+  "demo": {
+    "idType": "NID",
+    "number": "1234567890",
+    "password": "Demo@1234"
+  },
+  "tests": {
+    "citizen": "passed",
+    "auth": "passed",
+    "assistant": "passed",
+    "extraResponsive": "All four citizen routes at 320px, 768px and 1024px passed no-horizontal-overflow checks; 390px covered by end-to-end suites."
+  },
+  "limitations": [
+    "Client-side demo guards/localStorage are not production security.",
+    "Document OCR and uploads are simulated; file contents are never read or sent.",
+    "Family records, comparison results and AI replies are fictional and not proof or official verification.",
+    "No real application is submitted after Agent approval."
+  ]
+}

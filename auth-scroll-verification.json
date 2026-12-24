@@ -1,0 +1,88 @@
+{
+  "base": "https://nothisetu-home.vercel.app",
+  "desktop": [
+    {
+      "route": "register",
+      "viewport": "1440x720",
+      "before": {
+        "x": 158.5,
+        "y": 94,
+        "width": 516.28125,
+        "height": 579
+      },
+      "after": {
+        "x": 158.5,
+        "y": 94,
+        "width": 516.28125,
+        "height": 579
+      },
+      "formScrollTop": 327,
+      "dimensions": {
+        "client": 579,
+        "scroll": 906
+      },
+      "pageScrollY": 0
+    },
+    {
+      "route": "login",
+      "viewport": "1440x720",
+      "before": {
+        "x": 158.5,
+        "y": 94,
+        "width": 516.28125,
+        "height": 579
+      },
+      "after": {
+        "x": 158.5,
+        "y": 94,
+        "width": 516.28125,
+        "height": 579
+      },
+      "formScrollTop": 326,
+      "dimensions": {
+        "client": 579,
+        "scroll": 905
+      },
+      "pageScrollY": 0
+    }
+  ],
+  "mobile": [
+    {
+      "route": "register",
+      "width": 390,
+      "normalPageScroll": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "route": "login",
+      "width": 390,
+      "normalPageScroll": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "route": "register",
+      "width": 768,
+      "normalPageScroll": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "route": "login",
+      "width": 768,
+      "normalPageScroll": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "route": "register",
+      "width": 1023,
+      "normalPageScroll": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "route": "login",
+      "width": 1023,
+      "normalPageScroll": true,
+      "noHorizontalOverflow": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://nothisetu-home.vercel.app/",
+    "status": 200,
+    "final": "https://nothisetu-home.vercel.app/"
+  },
+  {
+    "url": "https://nothisetu-home.vercel.app/register",
+    "status": 200,
+    "final": "https://nothisetu-home.vercel.app/register"
+  },
+  {
+    "url": "https://nothisetu-home.vercel.app/login",
+    "status": 200,
+    "final": "https://nothisetu-home.vercel.app/login"
+  },
+  {
+    "url": "https://nothisetu-home.vercel.app/dashboard",
+    "status": 200,
+    "final": "https://nothisetu-home.vercel.app/dashboard"
+  }
+]

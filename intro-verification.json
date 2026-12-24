@@ -1,0 +1,41 @@
+{
+  "base": "https://nothisetu-home.vercel.app",
+  "checks": [
+    {
+      "width": 1440,
+      "passed": [
+        "fresh intro",
+        "5 flying documents",
+        "timer paused until intro complete",
+        "automatic completion",
+        "localStorage once-only",
+        "query replay",
+        "skip",
+        "language",
+        "FAQ",
+        "modal",
+        "no overflow"
+      ]
+    },
+    {
+      "width": 390,
+      "passed": [
+        "fresh intro",
+        "5 flying documents",
+        "timer paused until intro complete",
+        "automatic completion",
+        "localStorage once-only",
+        "query replay",
+        "skip",
+        "language",
+        "FAQ",
+        "modal",
+        "no overflow"
+      ]
+    },
+    {
+      "reducedMotion": "skipped, including forced replay"
+    }
+  ],
+  "errors": []
+}

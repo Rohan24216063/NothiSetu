@@ -1,0 +1,10 @@
+[
+  {
+    "url": "https://nothisetu-home.vercel.app/login",
+    "status": 200
+  },
+  {
+    "url": "https://nothisetu-home.vercel.app/register",
+    "status": 200
+  }
+]

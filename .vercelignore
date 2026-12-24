@@ -1,0 +1,13 @@
+.next
+node_modules
+/*.png
+/*.webm
+/intro-recording
+
+/auth-recording
+/scripts
+/*verification.json
+
+/assistant-recording
+
+/citizen-recording
