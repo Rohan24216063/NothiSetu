@@ -15,7 +15,11 @@ function isDocumentId(value: string): value is DocumentId {
   return (DOCUMENT_IDS as readonly string[]).includes(value);
 }
 
-export default async function ServicePage({ params }: PageProps<"/services/[id]">) {
+export default async function ServicePage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   const { id } = await params;
 
   if (!isDocumentId(id)) {

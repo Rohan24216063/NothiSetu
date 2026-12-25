@@ -20,3 +20,9 @@ Date: 2026-12-26 · Status: **Pre-Release Candidate (No Git tag, push, or public
 1. Canonical dataset contains `0` HSC documents (not fabricated).
 2. Local host has ~1.08 GB free RAM; full multi-container Docker image builds should be executed on a staging host with ≥8 GB free RAM.
 3. No real SMS gateway, government registry connection, or public hosting enabled.
+
+
+## CI Recovery & Reproducibility Patch (`fix/ci-verification`)
+- Enforced `@Transactional` test isolation across all 4 Spring Boot PostgreSQL integration test suites (`12/12 PASS` independent of execution order).
+- Replaced `.next`-generated `LayoutProps`/`PageProps` with explicit TypeScript prop interfaces so `npm run typecheck` passes on clean checkouts without `.next/`.
+- Added deterministic `python scripts/generate_dataset.py` (`seed=20261225`) and Ubuntu `tesseract-ocr` (`ben`+`eng`) setup to `.github/workflows/ci.yml`.

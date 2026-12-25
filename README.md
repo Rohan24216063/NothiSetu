@@ -25,3 +25,12 @@ Copy `.env.example` to your local environment (never commit secrets), then follo
 - [docs/PHASE_5_DEPLOYMENT_GUIDE.md](docs/PHASE_5_DEPLOYMENT_GUIDE.md)
 - [docs/NOTHISETU_DEMO_GUIDE.md](docs/NOTHISETU_DEMO_GUIDE.md)
 - [docs/NOTHISETU_USER_MANUAL.md](docs/NOTHISETU_USER_MANUAL.md)
+
+
+## Clean Checkout Setup (Reproducible Synthetic Dataset)
+Because `data/generated/` is excluded from the public repository, generate the deterministic synthetic dataset (`seed=20261225`) before running Python AI evaluation or importing into PostgreSQL:
+```powershell
+python scripts/generate_dataset.py
+python scripts/validate_dataset.py
+```
+See [docs/CLEAN_INSTALLATION_VERIFICATION.md](docs/CLEAN_INSTALLATION_VERIFICATION.md) and [docs/CI_RECOVERY_REPORT.md](docs/CI_RECOVERY_REPORT.md) for complete CI and clean-environment verification steps.

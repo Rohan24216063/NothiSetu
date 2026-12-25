@@ -32,7 +32,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install Tesseract OCR (Bengali + English)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-ben tesseract-ocr-eng
       - run: pip install -r services/ai/requirements.txt
+      - name: Generate deterministic synthetic evaluation fixtures
+        run: python scripts/generate_dataset.py
       - run: python services/ai/evaluate.py
       - run: python services/ai/evaluate_extended.py
       - run: python -m unittest discover -s services/ai -v
