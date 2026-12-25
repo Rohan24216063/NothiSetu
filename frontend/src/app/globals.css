@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fbfcf8;
+  --color-paper: #ffffff;
+  --color-ink: #173b32;
+  --color-muted: #64716b;
+  --color-brand: #174d3e;
+  --color-brand-dark: #0f3729;
+  --color-brand-soft: #e9f2eb;
+  --color-line: #e5e9e2;
+  --color-line-strong: #d3dcd3;
+  --color-info: #4876ba;
+  --color-info-soft: #e8eff8;
+  --color-warn: #a4731a;
+  --color-warn-soft: #f8f0dd;
+  --color-danger: #ab4034;
+  --color-danger-soft: #fae9e6;
+  --color-violet: #6a5aad;
+  --color-violet-soft: #eeebf8;
+
+  --font-sans: var(--font-bangla), ui-sans-serif, system-ui, sans-serif;
+  --font-ui: var(--font-latin), var(--font-bangla), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+  --radius-panel: 1.75rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  [id] {
+    scroll-margin-top: 6.5rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-soft);
+    color: var(--color-brand-dark);
+  }
+}
+
+@layer components {
+  .nx-container {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .nx-container {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Rainbow frame used around the product mockups, mirroring the brand site. */
+  .nx-frame {
+    padding: 0.5rem;
+    border-radius: 1.75rem;
+    background: linear-gradient(
+      100deg,
+      #4876ba 0%,
+      #6a5aad 28%,
+      #c0569a 55%,
+      #e0795c 78%,
+      #e7a94e 100%
+    );
+    box-shadow: 0 24px 60px -32px rgb(23 59 50 / 0.45);
+  }
+
+  .nx-grid-bg {
+    background-image:
+      linear-gradient(to right, rgb(23 59 50 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(23 59 50 / 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,131 @@
+# NothiSetu Production-Ready Compose Configuration (Private Internal Network)
+# Databases, Neo4j, and Python AI Service are NOT exposed on public host ports.
+# Configure all secrets via environment variables outside Git before starting.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    mem_limit: 1g
+    environment:
+      POSTGRES_DB: ${DB_NAME:?DB_NAME required}
+      POSTGRES_USER: ${DB_USER:?DB_USER required}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD required}
+    volumes:
+      - nothisetu_prod_pgdata:/var/lib/postgresql/data
+    networks: [nothisetu-internal]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  vector-db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      POSTGRES_DB: ${VECTOR_DB_NAME:-nothisetu_ai}
+      POSTGRES_USER: ${VECTOR_DB_USER:?VECTOR_DB_USER required}
+      POSTGRES_PASSWORD: ${VECTOR_DB_PASSWORD:?VECTOR_DB_PASSWORD required}
+    volumes:
+      - nothisetu_prod_vector:/var/lib/postgresql/data
+    networks: [nothisetu-internal]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${VECTOR_DB_USER} -d ${VECTOR_DB_NAME:-nothisetu_ai}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  neo4j:
+    image: neo4j:5.26-community
+    restart: unless-stopped
+    mem_limit: 768m
+    environment:
+      NEO4J_AUTH: ${NEO4J_AUTH:?NEO4J_AUTH required}
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 384m
+      NEO4J_server_memory_pagecache_size: 128m
+    volumes:
+      - nothisetu_prod_neo4j:/data
+    networks: [nothisetu-internal]
+
+  ai-service:
+    build: ./services/ai
+    restart: unless-stopped
+    mem_limit: 512m
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_LLM_MODEL: ${GEMINI_LLM_MODEL:-gemini-3.1-flash-lite}
+      GEMINI_EMBEDDING_MODEL: ${GEMINI_EMBEDDING_MODEL:-gemini-embedding-001}
+      AI_INTERNAL_KEY: ${AI_INTERNAL_KEY:?AI_INTERNAL_KEY required}
+      AI_ALLOW_MOCK_FALLBACK: "false"
+      AI_ALLOW_PAID_FALLBACK: "false"
+      VECTOR_DB_HOST: vector-db
+      VECTOR_DB_PORT: "5432"
+      VECTOR_DB_NAME: ${VECTOR_DB_NAME:-nothisetu_ai}
+      VECTOR_DB_USER: ${VECTOR_DB_USER}
+      VECTOR_DB_PASSWORD: ${VECTOR_DB_PASSWORD}
+    depends_on:
+      vector-db:
+        condition: service_healthy
+    networks: [nothisetu-internal]
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    mem_limit: 1g
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:?ALLOWED_ORIGINS required}
+      SESSION_SECRET: ${SESSION_SECRET:?SESSION_SECRET required}
+      OTP_MAC_SECRET: ${OTP_MAC_SECRET:?OTP_MAC_SECRET required}
+      NOTHISETU_AI_BASE_URL: http://ai-service:8090
+      NOTHISETU_AI_INTERNAL_KEY: ${AI_INTERNAL_KEY}
+      NOTHISETU_SECURITY_COOKIE_SECURE: "true"
+      NOTHISETU_SECURITY_ALLOW_DEMO_HEADER_AUTH: "false"
+      DATASET_IMPORT_ENABLED: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ai-service:
+        condition: service_healthy
+    networks: [nothisetu-internal]
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_MODE: live
+        NEXT_PUBLIC_API_BASE_URL: /api/v1
+    restart: unless-stopped
+    mem_limit: 512m
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [nothisetu-internal]
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/nginx/nothisetu.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on: [frontend, backend]
+    networks: [nothisetu-internal]
+
+networks:
+  nothisetu-internal:
+    driver: bridge
+
+volumes:
+  nothisetu_prod_pgdata:
+  nothisetu_prod_vector:
+  nothisetu_prod_neo4j:

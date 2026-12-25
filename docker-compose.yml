@@ -1,0 +1,57 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nothisetu-postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:-nothisetu}
+      POSTGRES_USER: ${DB_USER:-nothisetu}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-nothisetu_demo_pass}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - nothisetu_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-nothisetu} -d ${DB_NAME:-nothisetu}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  vector-db:
+    image: pgvector/pgvector:pg16
+    container_name: nothisetu-vector-db
+    profiles: ["ai-vector"]
+    mem_limit: 512m
+    environment:
+      POSTGRES_DB: ${VECTOR_DB_NAME:-nothisetu_ai}
+      POSTGRES_USER: ${VECTOR_DB_USER:-nothisetu_ai}
+      POSTGRES_PASSWORD: ${VECTOR_DB_PASSWORD:-nothisetu_ai_demo_pass}
+    ports:
+      - "127.0.0.1:${VECTOR_DB_PORT:-5434}:5432"
+    volumes:
+      - nothisetu_vector_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${VECTOR_DB_USER:-nothisetu_ai} -d ${VECTOR_DB_NAME:-nothisetu_ai}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  neo4j:
+    image: neo4j:5.26-community
+    container_name: nothisetu-neo4j
+    profiles: ["ai-graph"]
+    mem_limit: 768m
+    environment:
+      NEO4J_AUTH: ${NEO4J_AUTH:-neo4j/nothisetu_neo4j_demo}
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 384m
+      NEO4J_server_memory_pagecache_size: 128m
+    ports:
+      - "127.0.0.1:7474:7474"
+      - "127.0.0.1:7687:7687"
+    volumes:
+      - nothisetu_neo4j_data:/data
+
+volumes:
+  nothisetu_pgdata:
+  nothisetu_vector_pgdata:
+  nothisetu_neo4j_data:

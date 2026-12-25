@@ -1,0 +1,27 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: nothisetu-backend
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5433}/${DB_NAME:nothisetu_canonical}
+    username: ${DB_USER:nothisetu}
+    password: ${DB_PASSWORD:nothisetu_demo_pass}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+nothisetu:
+  allowed-origins: ${ALLOWED_ORIGINS:http://localhost:3000}
+  sms-mode: ${SMS_MODE:mock}
+  otp-mac-secret: ${OTP_MAC_SECRET:dev-only-change-me-otp-mac-secret}
+  demo-mode: true
+  dataset:
+    dir: ${DATASET_DIR:../data/generated}
+    import-enabled: ${DATASET_IMPORT_ENABLED:false}
+    dry-run: ${DATASET_DRY_RUN:false}
