@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { Hind_Siliguri, Manrope } from "next/font/google";
 
 import { LayoutChrome } from "@/components/layout/layout-chrome";
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
   applicationName: defaults.brand.latin,
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html
       lang={defaults.htmlLang}

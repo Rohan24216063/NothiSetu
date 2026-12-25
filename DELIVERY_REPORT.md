@@ -283,3 +283,12 @@ npm run dev
 - **Reproducible `v1.0.0` Release Backup & Documentation Index:**
   - `backups/nothisetu_v1.0.0_release_backup.zip` + `backups/RELEASE_BACKUP_MANIFEST.json` (secrets & build caches excluded, `testzip()` verified).
   - Created `docs/README.md` and `RELEASE_NOTES_v1.0.0.md`. No Git tag, commit, push, or public deployment executed.
+
+
+---
+
+# CI Failure Recovery & Clean-Checkout Verification (`fix/ci-verification`, 2026-12-26)
+- **Backend (`backend-postgres`):** Added `@Transactional` rollback isolation to all 4 integration test classes; verified `12/12 PASS` in reverse Surefire order on PostgreSQL 16.14 (`Flyway V1–V6`).
+- **Frontend (`frontend`):** Replaced `.next`-dependent `LayoutProps`/`PageProps` with explicit strict TypeScript props; verified clean `.next`-free `npm ci` → `typecheck` → `lint` → `build` (`48/48`) → `npm audit` (`0` vulnerabilities).
+- **Python AI (`python-ai`):** Updated `.github/workflows/ci.yml` to install `tesseract-ocr` (`ben`+`eng`) and run deterministic `scripts/generate_dataset.py`; verified `242/242`, `8/8`, `10/10`.
+- **Reports:** `docs/CI_RECOVERY_REPORT.md`, `docs/FINAL_SECURITY_AUDIT_REPORT.md`, `docs/CLEAN_INSTALLATION_VERIFICATION.md`, `docs/FINAL_RELEASE_READINESS_REPORT.md`.
