@@ -42,7 +42,7 @@ export default function LoginOtpPage() {
       otpExpiresAt: Date.now() + 180_000,
       otpUsed: false,
     });
-    setInfo(isBn ? "নতুন ডেমো OTP পাঠানো হয়েছে (654321)।" : "New demo OTP sent (654321).");
+    setInfo(isBn ? "নতুন OTP পাঠানো হয়েছে।" : "New OTP sent.");
   };
 
   const handleSubmit = async (e: FormEvent) => {

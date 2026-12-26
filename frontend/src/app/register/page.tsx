@@ -77,7 +77,7 @@ export default function RegisterPage() {
       <div className="nx-container max-w-lg">
         <div className="rounded-[var(--radius-panel)] border border-line bg-paper p-6 sm:p-8 shadow-sm">
           <p className="inline-flex rounded-full bg-warn-soft px-3 py-1 text-xs font-semibold text-warn">
-            {isBn ? "ডেমো নিবন্ধন · ধাপ ১/৩" : "Demo Registration · Step 1/3"}
+            {isBn ? "নাগরিক নিবন্ধন · ধাপ ১/৩" : "Citizen Registration · Step 1/3"}
           </p>
           <h1 className="mt-3 text-2xl font-bold text-ink">
             {isBn ? "নাগরিক অ্যাকাউন্ট নিবন্ধন" : "Citizen Account Registration"}

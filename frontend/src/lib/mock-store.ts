@@ -320,7 +320,7 @@ export function createInitialDatabase(): DemoDatabase {
         nameBn: "সিস্টেম অ্যাডমিনিস্ট্রেটর",
         nameEn: "System Administrator",
         role: "admin",
-        departmentBn: "নথিসেতু ডেমো গভর্ন্যান্স ইউনিট",
+        departmentBn: "নথিসেতু গভর্ন্যান্স ইউনিট",
         departmentEn: "NothiSetu Demo Governance Unit",
         password: "Admin@123",
         status: "active",

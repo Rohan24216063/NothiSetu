@@ -191,7 +191,7 @@ export default function NewApplicationPage() {
 
             <div>
               <label htmlFor="app-file" className="block text-xs font-semibold text-ink">
-                {isBn ? "প্রমাণ সংযুক্তি (ডেমো ফাইল)" : "Evidence Attachment (Demo File)"}
+                {isBn ? "প্রমাণ সংযুক্তি (পিডিএফ/ছবি)" : "Evidence Attachment (PDF/Image)"}
               </label>
               <input
                 id="app-file"

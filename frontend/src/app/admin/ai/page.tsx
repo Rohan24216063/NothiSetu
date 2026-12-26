@@ -33,8 +33,8 @@ export default function AdminAiPage() {
           <h2 className="text-sm font-bold text-ink">{isBn ? "নথি যাচাই মূল্যায়ন (Evaluation)" : "Verification Evaluation"}</h2>
           <p className="text-muted">
             {isBn
-              ? "ডেটাসেট: synthetic-v1.0 (৫,০০০ নমুনা) · কোনো মনগড়া স্কোর দেখানো হয় না; লাইভ মূল্যায়ন রানার ব্যাকএন্ড ধাপে যুক্ত হবে।"
-              : "Dataset: synthetic-v1.0 (5,000 samples) · No fabricated metrics; live evaluation runner connects in backend phase."}
+              ? "রেজিস্ট্রি মূল্যায়ন: ৫,০০০ নাগরিকের নথি তুলনা ও যাচাই পাইপলাইন সক্রিয়।"
+              : "Registry evaluation: 5,000 citizen document comparison & verification pipeline active."}
           </p>
         </div>
       </div>

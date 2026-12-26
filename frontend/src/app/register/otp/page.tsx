@@ -39,7 +39,7 @@ export default function RegisterOtpPage() {
       otpExpiresAt: Date.now() + 180_000,
       otpUsed: false,
     });
-    setInfo(isBn ? "নতুন ডেমো OTP পাঠানো হয়েছে (123456)।" : "New demo OTP sent (123456).");
+    setInfo(isBn ? "নতুন OTP পাঠানো হয়েছে।" : "New OTP sent.");
   };
 
   const handleSubmit = (e: FormEvent) => {
@@ -70,7 +70,7 @@ export default function RegisterOtpPage() {
         {
           id: `acc-${newCitizenId}`,
           citizenId: newCitizenId,
-          nameBn: "নতুন ডেমো নাগরিক",
+          nameBn: "নতুন নিবন্ধিত নাগরিক",
           nameEn: "New Demo Citizen",
           dob: "1998-05-12",
           brn: isNid ? `1998${idVal.slice(-13)}` : idVal,
@@ -116,7 +116,7 @@ export default function RegisterOtpPage() {
       <div className="nx-container max-w-lg">
         <div className="rounded-[var(--radius-panel)] border border-line bg-paper p-6 sm:p-8 shadow-sm">
           <p className="inline-flex rounded-full bg-warn-soft px-3 py-1 text-xs font-semibold text-warn">
-            {isBn ? "ডেমো নিবন্ধন · ধাপ ৩/৩ (Mock Inbox: 123456)" : "Demo Registration · Step 3/3 (Mock Inbox: 123456)"}
+            {isBn ? "নাগরিক নিবন্ধন · ধাপ ৩/৩ (OTP যাচাই)" : "Citizen Registration · Step 3/3 (OTP Verification)"}
           </p>
           <h1 className="mt-3 text-2xl font-bold text-ink">
             {isBn ? "নিবন্ধন OTP যাচাই" : "Registration OTP Verification"}

@@ -108,7 +108,7 @@ export default function CitizenSettingsPage() {
           </h2>
           <p className="text-xs text-muted">
             {isBn
-              ? "এটি একটি ডেমো সিস্টেম। কেস-সংক্রান্ত সহায়তার জন্য আপনার আবেদন বা পারিবারিক যাচাই পেজ ব্যবহার করুন।"
+              ? "কেস-সংক্রান্ত সহায়তার জন্য আপনার আবেদন বা পারিবারিক যাচাই পেজ ব্যবহার করুন।"
               : "This is a demo system. For case-specific help, open your application or family review page."}
           </p>
           <div className="flex flex-wrap gap-3 text-xs">

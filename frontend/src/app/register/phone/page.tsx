@@ -75,7 +75,7 @@ export default function RegisterPhonePage() {
       <div className="nx-container max-w-lg">
         <div className="rounded-[var(--radius-panel)] border border-line bg-paper p-6 sm:p-8 shadow-sm">
           <p className="inline-flex rounded-full bg-warn-soft px-3 py-1 text-xs font-semibold text-warn">
-            {isBn ? "ডেমো নিবন্ধন · ধাপ ২/৩" : "Demo Registration · Step 2/3"}
+            {isBn ? "নাগরিক নিবন্ধন · ধাপ ২/৩" : "Citizen Registration · Step 2/3"}
           </p>
           <h1 className="mt-3 text-2xl font-bold text-ink">
             {isBn ? "মোবাইল নম্বর নির্বাচন ও যাচাই" : "Mobile Number Selection & Verification"}

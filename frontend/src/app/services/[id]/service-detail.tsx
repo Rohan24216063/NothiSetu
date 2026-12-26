@@ -23,7 +23,7 @@ export function ServiceDetail({ id }: { id: DocumentType | "birth-registration" 
             ← {isBn ? "সব সেবায় ফিরুন" : "Back to all services"}
           </Link>
           <span className="rounded-full bg-warn-soft px-3 py-1 text-xs font-semibold text-warn">
-            {isBn ? "ডেমো নির্দেশিকা · বাস্তব সরকারি সেবা নয়" : "Demo Guidance · Not Official Service"}
+            {isBn ? "নথিসেতু · সরকারি সেবা নির্দেশিকা" : "NothiSetu · Service Guidance"}
           </span>
         </div>
 

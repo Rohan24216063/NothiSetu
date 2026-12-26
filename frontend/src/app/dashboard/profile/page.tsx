@@ -29,7 +29,7 @@ export default function CitizenProfilePage() {
       return;
     }
     if (normalizeDigits(otp) !== "123456") {
-      setUpgradeErr(isBn ? "ভুল OTP (ডেমো কোড: 123456)।" : "Invalid OTP (Demo code: 123456).");
+      setUpgradeErr(isBn ? "ভুল OTP কোড।" : "Invalid OTP code.");
       return;
     }
     if (db.citizens.some((c) => c.nid === normNid)) {
@@ -155,7 +155,7 @@ export default function CitizenProfilePage() {
               </div>
               <div>
                 <label htmlFor="up-otp" className="block text-xs font-semibold text-ink">
-                  {isBn ? "যাচাই OTP (ডেমো: 123456) *" : "Verification OTP (Demo: 123456) *"}
+                  {isBn ? "যাচাই OTP *" : "Verification OTP *"}
                 </label>
                 <input
                   id="up-otp"

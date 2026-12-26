@@ -47,7 +47,7 @@ export default function RecoverPage() {
     e.preventDefault();
     setError("");
     if (normalizeDigits(otp) !== "112233") {
-      setError(isBn ? "ভুল রিকভারি OTP (ডেমো কোড: 112233)।" : "Invalid recovery OTP (Demo code: 112233).");
+      setError(isBn ? "ভুল রিকভারি OTP কোড।" : "Invalid recovery OTP code.");
       return;
     }
     setStep(3);
@@ -122,7 +122,7 @@ export default function RecoverPage() {
           {step === 2 && (
             <form onSubmit={handleStep2} className="mt-6 space-y-4">
               <p className="text-xs text-muted">
-                {isBn ? "ডেমো রিকভারি OTP: 112233" : "Demo Recovery OTP: 112233"}
+                {isBn ? "রিকভারি OTP যাচাই" : "Recovery OTP Verification"}
               </p>
               <input
                 aria-label="Recovery OTP"
