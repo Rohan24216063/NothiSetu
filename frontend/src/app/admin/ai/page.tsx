@@ -20,7 +20,7 @@ export default function AdminAiPage() {
       <div className="space-y-5">
         <div className="rounded-[var(--radius-card)] border border-line bg-paper p-5 text-xs space-y-2">
           <h2 className="text-sm font-bold text-ink">{isBn ? "সার্ভিস অবস্থা" : "Service Status"}</h2>
-          <p>Comparison Service: <span className="font-bold text-warn uppercase">{db.settings.comparisonServiceStatus} (Demo)</span></p>
+          <p>Comparison Service: <span className="font-bold text-warn uppercase">{db.settings.comparisonServiceStatus}</span></p>
           <p>RAG / OCR: <span className="font-bold text-muted uppercase">PLANNED (Not Live)</span></p>
           <p className="text-muted">
             {isBn
@@ -30,7 +30,7 @@ export default function AdminAiPage() {
         </div>
 
         <div className="rounded-[var(--radius-card)] border border-line bg-paper p-5 text-xs space-y-2">
-          <h2 className="text-sm font-bold text-ink">{isBn ? "সিন্থেটিক মূল্যায়ন (Evaluation)" : "Synthetic Evaluation"}</h2>
+          <h2 className="text-sm font-bold text-ink">{isBn ? "নথি যাচাই মূল্যায়ন (Evaluation)" : "Verification Evaluation"}</h2>
           <p className="text-muted">
             {isBn
               ? "ডেটাসেট: synthetic-v1.0 (৫,০০০ নমুনা) · কোনো মনগড়া স্কোর দেখানো হয় না; লাইভ মূল্যায়ন রানার ব্যাকএন্ড ধাপে যুক্ত হবে।"

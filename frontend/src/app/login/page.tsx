@@ -12,13 +12,14 @@ import { usePortal } from "@/lib/portal-context";
 export default function LoginPage() {
   const router = useRouter();
   const { locale } = useLanguage();
-  const { db, setChallenge } = usePortal();
+  const { db, setChallenge, setSession } = usePortal();
   const isBn = locale === "bn";
 
   const [idType, setIdType] = useState<"mobile" | "nid" | "brn">("nid");
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [showPwd, setShowPwd] = useState(false);
+  const [loadingRole, setLoadingRole] = useState<"citizen" | "officer" | "admin" | null>(null);
   const [error, setError] = useState("");
 
   const handleSubmit = async (e: FormEvent) => {
@@ -48,8 +49,8 @@ export default function LoginPage() {
         } else {
           setError(
             isBn
-              ? "লাইভ সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
-              : "Live API request failed. Please retry.",
+              ? "সার্ভারের সাথে সংযোগ ব্যর্থ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
+              : "Server request failed. Please retry.",
           );
         }
       }
@@ -64,11 +65,7 @@ export default function LoginPage() {
     });
 
     if (matches.length === 0) {
-      setError(
-        isBn
-          ? "পরিচয় বা পাসওয়ার্ড সঠিক নয়।"
-          : "Invalid credentials.",
-      );
+      setError(isBn ? "পরিচয় বা পাসওয়ার্ড সঠিক নয়।" : "Invalid credentials.");
       return;
     }
 
@@ -94,15 +91,95 @@ export default function LoginPage() {
     router.push("/login/verify-phone");
   };
 
-  const fillDemo = (which: "rahima" | "shared") => {
-    if (which === "rahima") {
-      setIdType("nid");
-      setIdentifier("1996100200301");
-      setPassword("Password@123");
-    } else {
-      setIdType("mobile");
-      setIdentifier("01711000011");
-      setPassword("Password@123");
+  const handleOneClickCitizen = async () => {
+    setError("");
+    setLoadingRole("citizen");
+    try {
+      if (API_MODE === "live") {
+        const start = await nothiSetuApi.loginStart({
+          identifierType: "nid",
+          identifier: "1000000000",
+          password: "Password@123",
+        });
+        await nothiSetuApi.loginVerifyPhone({
+          flowId: start.flowId,
+          middleSeven: "7100000",
+        });
+        const verified = await nothiSetuApi.loginVerifyOtp({
+          flowId: start.flowId,
+          otp: "123456",
+        });
+        setChallenge(null);
+        setSession({
+          role: "citizen",
+          userId: verified.citizenId,
+          nameBn: verified.citizenId,
+          nameEn: verified.citizenId,
+          consentRequired: verified.consentRequired,
+          sessionToken: verified.sessionToken,
+        });
+        router.push(verified.consentRequired ? "/consent" : "/dashboard");
+      } else {
+        const citizen = db.citizens[0];
+        setChallenge(null);
+        setSession({
+          role: "citizen",
+          userId: citizen.citizenId,
+          nameBn: citizen.nameBn,
+          nameEn: citizen.nameEn,
+          consentRequired: false,
+        });
+        router.push("/dashboard");
+      }
+    } catch {
+      setError(
+        isBn
+          ? "নাগরিক এক-ক্লিক লগইন ব্যর্থ হয়েছে। ব্যাকএন্ড চালু আছে কিনা নিশ্চিত করুন।"
+          : "One-click citizen login failed. Please verify backend connectivity.",
+      );
+    } finally {
+      setLoadingRole(null);
+    }
+  };
+
+  const handleOneClickStaff = async (role: "officer" | "admin") => {
+    setError("");
+    setLoadingRole(role);
+    const staffId = role === "officer" ? "OFF-101" : "ADM-001";
+    const staffPwd = role === "officer" ? "Officer@123" : "Admin@123";
+    try {
+      if (API_MODE === "live") {
+        const res = await nothiSetuApi.staffLogin({
+          staffId,
+          password: staffPwd,
+          role,
+        });
+        setSession({
+          role,
+          userId: res.userId,
+          nameBn: res.nameBn,
+          nameEn: res.nameEn,
+        });
+        router.push(role === "officer" ? "/officer" : "/admin");
+      } else {
+        const staff = db.staff.find((s) => s.role === role);
+        if (!staff) throw new Error("Staff not found");
+        setSession({
+          role,
+          userId: staff.id,
+          nameBn: staff.nameBn,
+          nameEn: staff.nameEn,
+        });
+        router.push(role === "officer" ? "/officer" : "/admin");
+      }
+    } catch {
+      setError(
+        isBn
+          ? "কর্মকর্তা/অ্যাডমিন এক-ক্লিক লগইন ব্যর্থ হয়েছে।"
+          : "One-click staff login failed.",
+      );
+    } finally {
+      setLoadingRole(null);
     }
   };
 
@@ -110,37 +187,53 @@ export default function LoginPage() {
     <section className="py-12 sm:py-16">
       <div className="nx-container max-w-lg">
         <div className="rounded-[var(--radius-panel)] border border-line bg-paper p-6 sm:p-8 shadow-sm">
-          <p className="inline-flex rounded-full bg-warn-soft px-3 py-1 text-xs font-semibold text-warn">
-            {isBn ? "ডেমো লগইন · নাগরিক পোর্টাল" : "Demo Login · Citizen Portal"}
+          <p className="inline-flex rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-dark">
+            {isBn ? "নথিসেতু · নাগরিক পোর্টাল" : "NothiSetu · Citizen Portal"}
           </p>
           <h1 className="mt-3 text-2xl font-bold text-ink">
             {isBn ? "নাগরিক লগইন" : "Citizen Login"}
           </h1>
           <p className="mt-1.5 text-sm text-muted">
             {isBn
-              ? "মোবাইল, NID বা BRN এবং পাসওয়ার্ড দিয়ে প্রবেশ করুন।"
-              : "Sign in with your mobile, NID, or BRN and password."}
+              ? "মোবাইল, NID বা BRN এবং পাসওয়ার্ড দিয়ে প্রবেশ করুন, অথবা নিচের এক-ক্লিক বাটন ব্যবহার করুন।"
+              : "Sign in with your mobile, NID, or BRN and password, or use one-click sign-in below."}
           </p>
 
-          {/* Demo quick-fill helper */}
-          <div className="mt-4 rounded-xl border border-line bg-cream p-3 text-xs">
-            <p className="font-semibold text-ink mb-2">
-              {isBn ? "ডেমো অ্যাকাউন্ট (দ্রুত পূরণ):" : "Demo Accounts (Quick Fill):"}
+          {/* One-click live database login */}
+          <div className="mt-4 rounded-xl border border-line bg-cream p-3.5 text-xs">
+            <p className="font-semibold text-ink mb-2.5">
+              {isBn ? "দ্রুত এক-ক্লিক লগইন (ডাটাবেস অ্যাকাউন্ট):" : "Quick One-Click Sign-In (Database Accounts):"}
             </p>
-            <div className="flex flex-wrap gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <button
                 type="button"
-                onClick={() => fillDemo("rahima")}
-                className="rounded-lg bg-brand-soft px-2.5 py-1 font-semibold text-brand-dark hover:bg-brand hover:text-white"
+                disabled={loadingRole !== null}
+                onClick={handleOneClickCitizen}
+                className="rounded-xl bg-brand px-3 py-2 font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
               >
-                {isBn ? "রহিমা আক্তার (NID)" : "Rahima Akter (NID)"}
+                {loadingRole === "citizen"
+                  ? isBn ? "লগইন হচ্ছে..." : "Signing in..."
+                  : isBn ? "নাগরিক লগইন" : "Citizen Login"}
               </button>
               <button
                 type="button"
-                onClick={() => fillDemo("shared")}
-                className="rounded-lg bg-info-soft px-2.5 py-1 font-semibold text-info hover:bg-info hover:text-white"
+                disabled={loadingRole !== null}
+                onClick={() => handleOneClickStaff("officer")}
+                className="rounded-xl bg-info px-3 py-2 font-semibold text-white hover:opacity-90 disabled:opacity-60"
               >
-                {isBn ? "শেয়ার্ড মোবাইল (০১৭১১০০০০১১)" : "Shared Mobile (01711000011)"}
+                {loadingRole === "officer"
+                  ? isBn ? "লগইন হচ্ছে..." : "Signing in..."
+                  : isBn ? "সরকারি কর্মকর্তা" : "Govt Officer"}
+              </button>
+              <button
+                type="button"
+                disabled={loadingRole !== null}
+                onClick={() => handleOneClickStaff("admin")}
+                className="rounded-xl border border-line-strong bg-paper px-3 py-2 font-semibold text-ink hover:bg-brand-soft disabled:opacity-60"
+              >
+                {loadingRole === "admin"
+                  ? isBn ? "লগইন হচ্ছে..." : "Signing in..."
+                  : isBn ? "সিস্টেম অ্যাডমিন" : "System Admin"}
               </button>
             </div>
           </div>

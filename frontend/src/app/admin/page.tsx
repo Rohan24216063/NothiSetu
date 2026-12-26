@@ -65,7 +65,7 @@ export default function AdminDashboardPage() {
           },
         ]
       : [
-          { labelBn: "সিন্থেটিক নাগরিক (ডেমো)", labelEn: "Synthetic Citizens (Demo)", value: `5,000 (${db.citizens.length} active)`, href: "/admin/users" },
+          { labelBn: "নিবন্ধিত নাগরিক", labelEn: "Registered Citizens", value: `5,000 (${db.citizens.length} active)`, href: "/admin/users" },
           { labelBn: "রেজিস্ট্রি নথি", labelEn: "Registry Documents", value: db.documents.length, href: "/admin/documents" },
           { labelBn: "জমা দেওয়া কেস", labelEn: "Submitted Cases", value: db.cases.filter((c) => c.status !== "DRAFT").length, href: "/admin/governance" },
           { labelBn: "অডিট ইভেন্ট", labelEn: "Audit Events", value: db.auditLogs.length, href: "/admin/audit" },

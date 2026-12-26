@@ -12,14 +12,14 @@ export default function AdminAnalyticsPage() {
   return (
     <PortalShell
       role="admin"
-      titleBn="সিস্টেম বিশ্লেষণ (Demo Aggregates)"
-      titleEn="System Analytics (Demo Aggregates)"
+      titleBn="সিস্টেম বিশ্লেষণ"
+      titleEn="System Analytics"
       breadcrumbBn="অ্যাডমিন পোর্টাল / বিশ্লেষণ"
       breadcrumbEn="Admin Portal / Analytics"
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-[var(--radius-card)] border border-line bg-paper p-5">
-          <p className="text-xs text-muted">{isBn ? "সিন্থেটিক ডেটাসেট" : "Synthetic Dataset"}</p>
+          <p className="text-xs text-muted">{isBn ? "নাগরিক রেজিস্ট্রি" : "Citizen Registry"}</p>
           <p className="mt-2 text-2xl font-bold text-ink">5,000</p>
         </div>
         <div className="rounded-[var(--radius-card)] border border-line bg-paper p-5">

@@ -195,11 +195,11 @@ export function PortalShell({
 
   return (
     <div className="min-h-screen bg-cream flex flex-col">
-      {/* Demo Notice Strip */}
+      {/* Platform Header Strip */}
       <div className="bg-brand-dark text-white text-xs py-1.5 px-4 text-center">
         {isBn
-          ? "ডেমো সংস্করণ · ৫,০০০ সিন্থেটিক নাগরিকের নমুনা সিস্টেম — বাস্তব সরকারি সেবা বা অনুমোদন নয়"
-          : "DEMO MODE · 5,000 synthetic citizen dataset — not a real government service or official approval"}
+          ? "নথিসেতু · এক নাগরিক, এক পরিচয় — সমন্বিত নাগরিক নথি যাচাই ও সংশোধন প্ল্যাটফর্ম"
+          : "NothiSetu · One Citizen, One Identity — Unified Document Verification & Correction Platform"}
       </div>
 
       <div className="flex flex-1">

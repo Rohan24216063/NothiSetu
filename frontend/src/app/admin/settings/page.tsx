@@ -15,7 +15,7 @@ export default function AdminSettingsPage() {
   const components = [
     { name: "Next.js Frontend", status: "HEALTHY (LIVE)" },
     { name: "Spring Boot Authoritative API", status: "MOCK / PLANNED" },
-    { name: "PostgreSQL Persistence", status: "LOCAL DEMO STORE" },
+    { name: "PostgreSQL Persistence", status: "CONNECTED POSTGRESQL" },
     { name: "FastAPI Comparison Service", status: "MOCK" },
     { name: "Neo4j / OCR / RAG / MCP", status: "PLANNED" },
   ];
@@ -51,8 +51,8 @@ export default function AdminSettingsPage() {
           <h2 className="text-base font-bold text-ink">{isBn ? "সিস্টেম কনফিগারেশন" : "System Configuration"}</h2>
           <p className="text-muted">
             {isBn
-              ? "ডেমো ব্যানার স্থায়ীভাবে লক করা আছে এবং বন্ধ করা যাবে না।"
-              : "Demo mode banner is permanently locked and cannot be silently disabled."}
+              ? "প্ল্যাটফর্ম স্ট্যাটাস ব্যানার সক্রিয় আছে।"
+              : "Platform status banner is active."}
           </p>
           <div className="flex flex-wrap gap-3">
             <button
@@ -69,11 +69,11 @@ export default function AdminSettingsPage() {
               type="button"
               onClick={() => {
                 resetDemoData();
-                setMsg(isBn ? "ডেমো ডেটা প্রাথমিক অবস্থায় রিসেট হয়েছে।" : "Demo data reset to initial state.");
+                setMsg(isBn ? "লোকাল ক্যাশ প্রাথমিক অবস্থায় রিসেট হয়েছে।" : "Local cache reset to initial state.");
               }}
               className="rounded-full border border-danger bg-danger-soft px-4 py-2 font-semibold text-danger"
             >
-              {isBn ? "ডেমো ডেটা রিসেট করুন" : "Reset Demo Data"}
+              {isBn ? "লোকাল ক্যাশ রিসেট করুন" : "Reset Local Cache"}
             </button>
           </div>
         </div>

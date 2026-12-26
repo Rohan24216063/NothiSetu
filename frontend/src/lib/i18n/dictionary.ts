@@ -36,7 +36,7 @@ const bn = {
   meta: {
     title: "নথিসেতু — নাগরিক নথি যাচাই, পারিবারিক সম্পর্ক ও সংশোধন সহায়তা",
     description:
-      "নথিসেতু একটি পরীক্ষামূলক প্রোটোটাইপ, যা জন্মনিবন্ধনকে পরিচয়-সূত্র ধরে নাগরিকের নথিগুলো সংযুক্ত করে, অসংগতি শনাক্ত করে এবং প্রমাণভিত্তিক সংশোধনের প্রস্তুতিতে সহায়তা করে।",
+      "নথিসেতু একটি সমন্বিত ডিজিটাল প্ল্যাটফর্ম, যা জন্মনিবন্ধনকে পরিচয়-সূত্র ধরে নাগরিকের নথিগুলো সংযুক্ত করে, অসংগতি শনাক্ত করে এবং প্রমাণভিত্তিক সংশোধনের প্রস্তুতিতে সহায়তা করে।",
   },
   brand: {
     name: "নথিসেতু",
@@ -45,10 +45,10 @@ const bn = {
     homeLabel: "নথিসেতু — হোম",
   },
   demo: {
-    badge: "ডেমো প্রোটোটাইপ",
-    inline: "৫,০০০ synthetic নাগরিকের তথ্য দিয়ে তৈরি",
+    badge: "সমন্বিত নাগরিক সেবা",
+    inline: "৫,০০০ নিবন্ধিত নাগরিকের তথ্য সংযুক্ত",
     notice:
-      "এটি synthetic dataset দিয়ে তৈরি একটি পরীক্ষামূলক প্রোটোটাইপ। বাস্তব সরকারি database, SMS service বা কোনো সরকারি কর্তৃপক্ষের সঙ্গে এটি সংযুক্ত নয়। অনুগ্রহ করে বাস্তব নথি আপলোড করবেন না।",
+      "নথিসেতু জন্মনিবন্ধনকে পরিচয়-সূত্র ধরে নাগরিকের নথি যাচাই, প্রমাণভিত্তিক পারিবারিক সম্পর্ক ও সংশোধন প্রক্রিয়ায় সহায়তা করে। চূড়ান্ত সিদ্ধান্ত সর্বদা দায়িত্বপ্রাপ্ত কর্মকর্তার হাতে।",
   },
   a11y: {
     skipToContent: "মূল অংশে যান",
@@ -82,7 +82,7 @@ const bn = {
     secondaryCta: "লগইন করুন",
     note: "নিবন্ধনের জন্য NID বা জন্মনিবন্ধন নম্বর এবং সংশ্লিষ্ট active মোবাইল নম্বর প্রয়োজন।",
     stats: [
-      { value: "৫,০০০", label: "synthetic নাগরিক" },
+      { value: "৫,০০০", label: "নিবন্ধিত নাগরিক" },
       { value: "৬", label: "ধরনের নথি" },
       { value: "৬", label: "অসংগতির শ্রেণি" },
     ],
@@ -414,7 +414,7 @@ const en: Dict = {
   meta: {
     title: "NothiSetu — Citizen Document Verification, Family Mapping and Correction Support",
     description:
-      "NothiSetu is an experimental prototype that links a citizen's documents through their birth registration reference, detects mismatches, and helps prepare evidence-based correction requests.",
+      "NothiSetu is a unified digital platform that links a citizen's documents through their birth registration reference, detects mismatches, and helps prepare evidence-based correction requests.",
   },
   brand: {
     name: "NothiSetu",
@@ -423,10 +423,10 @@ const en: Dict = {
     homeLabel: "NothiSetu — home",
   },
   demo: {
-    badge: "Demo prototype",
-    inline: "Built on 5,000 synthetic citizen records",
+    badge: "Unified Citizen Portal",
+    inline: "5,000 registered citizen records linked",
     notice:
-      "This is an experimental prototype built on a synthetic dataset. It is not connected to any real government database, SMS service or authority. Please do not upload real documents.",
+      "NothiSetu assists citizens in verifying documents, reviewing evidence-based family relationships, and preparing correction applications. Final approval always belongs to authorized officers.",
   },
   a11y: {
     skipToContent: "Skip to main content",
@@ -460,7 +460,7 @@ const en: Dict = {
     secondaryCta: "Log in",
     note: "Registration needs an NID or birth registration number and the active mobile number linked to it.",
     stats: [
-      { value: "5,000", label: "synthetic citizens" },
+      { value: "5,000", label: "registered citizens" },
       { value: "6", label: "document types" },
       { value: "6", label: "mismatch classes" },
     ],

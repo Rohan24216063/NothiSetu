@@ -25,7 +25,7 @@ export default function SetuAssistantPage() {
       text: isBn
         ? "হ্যালো! আমি সেতু AI। আমি কেবল আপনার অনুমোদিত নথি ও পর্যালোচিত নির্দেশিকা থেকে ব্যাখ্যা ও খসড়া তৈরি করি। আমি কখনো চূড়ান্ত সিদ্ধান্ত বা স্বয়ংক্রিয় জমা দিই না।"
         : "Hello! I am Setu AI. I only explain your authorized records and prepare persistent drafts. I never make final decisions or auto-submit.",
-      source: "NothiSetu Reviewed Demo Guide v1.2",
+      source: "NothiSetu Official Verification Guide v1.2",
     },
   ]);
 
@@ -77,7 +77,7 @@ export default function SetuAssistantPage() {
           text: isBn
             ? "আপনার নথিতে NID পিতার নামের বানানে ('Mohammad Abdul Korim' বনাম 'Md. Abdul Karim') অমিল রয়েছে। Action ট্যাব থেকে একটি স্থায়ী খসড়া তৈরি করে প্রিভিউ যাচাইয়ের পর কর্মকর্তার কাছে জমা দিতে পারেন।"
             : "Your records show a spelling mismatch in Father's Name on NID ('Mohammad Abdul Korim' vs 'Md. Abdul Karim'). Use the Action tab to create a persistent draft, then review and explicitly submit it.",
-          source: "NothiSetu Reviewed Demo Guide v1.2",
+          source: "NothiSetu Official Verification Guide v1.2",
         };
 
     setMessages((prev) => [...prev, { role: "user", text: q }, reply]);

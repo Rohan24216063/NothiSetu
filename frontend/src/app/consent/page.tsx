@@ -101,8 +101,8 @@ export default function ConsentPage() {
               <span className="text-sm text-ink">
                 <strong>{isBn ? "আবশ্যিক:" : "Required:"}</strong>{" "}
                 {isBn
-                  ? "আমার নিজস্ব ডেমো নথিসমূহ তুলনা, অসংগতি শনাক্তকরণ ও সংশোধনের আবেদন প্রক্রিয়াকরণে সম্মতি দিচ্ছি।"
-                  : "I consent to comparing my own demo documents, identifying mismatches, and processing correction applications."}
+                  ? "আমার নিজস্ব নথিসমূহ তুলনা, অসংগতি শনাক্তকরণ ও সংশোধনের আবেদন প্রক্রিয়াকরণে সম্মতি দিচ্ছি।"
+                  : "I consent to comparing my own documents, identifying mismatches, and processing correction applications."}
               </span>
             </label>
 
